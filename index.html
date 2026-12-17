@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ritmo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Ritmo — Revisão inteligente</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#162338;--line:#26364e;--text:#edf3fb;--muted:#91a2b9;--accent:#8bd3c7;--accent2:#b8e8df;--yellow:#f4c875;--red:#f18d8d;--blue:#8eb7f3;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3445 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:28px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9be1d3,#5a9e9a);display:grid;place-items:center;color:#0c2025;font-size:22px;font-weight:900;box-shadow:0 8px 24px #73cabc33}
+.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand p{margin:0;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:#17253a;color:var(--text);padding:10px 14px;border-radius:11px;font-weight:650;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#59718e}.btn.primary{background:var(--accent);border-color:var(--accent);color:#102326}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:13px}.btn.danger{color:#ffb0b0}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:24px 0 20px}.eyebrow{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}.welcome h2{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-1.2px;margin:8px 0}.welcome p{color:var(--muted);margin:0}.date{color:var(--muted);font-size:13px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:linear-gradient(145deg,#15243a,#101b2c);border:1px solid var(--line);border-radius:16px;padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:5px}.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:16px;align-items:start}
+.panel{background:#101b2c;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h3{margin:0;font-size:17px;letter-spacing:-.3px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;background:#0c1626;padding:5px;border-radius:11px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:12px}.tab.active{background:#263a51;color:var(--text)}
+.task-list{padding:8px 14px 14px}.task{display:flex;align-items:center;gap:12px;padding:14px 6px;border-bottom:1px solid #243249}.task:last-child{border:0}.check{width:25px;height:25px;border-radius:8px;border:1.5px solid #60758e;background:transparent;color:#102326;display:grid;place-items:center;flex:none;font-weight:900}.check:hover{border-color:var(--accent);background:#1d4a48}.task-main{min-width:0;flex:1}.task-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-meta{font-size:12px;color:var(--muted);margin-top:3px}.tag{display:inline-flex;padding:3px 8px;border-radius:99px;background:#25364d;color:#b9cce2;font-size:10px;margin-right:5px}.tag.late{background:#482b35;color:#ffb2b2}.tag.today{background:#214541;color:#a5e7db}.task-right{text-align:right;white-space:nowrap}.task-right strong{display:block;font-size:12px}.task-right small{font-size:11px;color:var(--muted)}
+.empty{padding:36px 18px;text-align:center;color:var(--muted)}.empty .emoji{font-size:32px;margin-bottom:8px}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+.side{display:grid;gap:16px}.quick{padding:18px 20px}.quick h3{margin:0 0 5px;font-size:16px}.quick p{margin:0 0 15px;color:var(--muted);font-size:12px}.quick .btn{width:100%}
+.progress{height:8px;background:#26354a;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#73c8b8,#b6e8d8);border-radius:20px;width:0;transition:width .3s}.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.section{margin-top:16px}.filters{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.field{background:#0c1626;border:1px solid #2b3b53;border-radius:10px;color:var(--text);padding:9px 11px;min-width:0;outline:none}.field:focus{border-color:var(--accent)}.filters .field{flex:1;min-width:130px}.topic-list{padding:6px 16px 14px}.topic{display:flex;justify-content:space-between;gap:10px;padding:13px 4px;border-bottom:1px solid #243249;align-items:center}.topic:last-child{border:0}.topic-name{font-weight:650}.topic-info{font-size:11px;color:var(--muted);margin-top:3px}.topic-actions{display:flex;gap:6px}
+.modal-back{position:fixed;inset:0;background:#050a12c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#132137;border:1px solid #354862;border-radius:20px;box-shadow:0 30px 90px #0009}.modal-head{padding:20px 22px 12px;display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:19px}.close{border:0;background:transparent;color:var(--muted);font-size:23px}.form{padding:8px 22px 22px;display:grid;gap:13px}.form label{display:grid;gap:6px;font-size:12px;color:#b7c5d7;font-weight:650}.form input,.form select,.form textarea{width:100%;background:#0b1627;border:1px solid #30425d;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.form textarea{min-height:75px;resize:vertical}.form input:focus,.form textarea:focus{border-color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:var(--muted);font-size:11px;margin-top:-6px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#d5f4e9;color:#102b27;padding:11px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);transition:.2s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#62748d;font-size:11px;margin-top:24px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.welcome{align-items:start;flex-direction:column}.date{text-align:left}.side{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.app{padding:18px 13px 40px}header{align-items:flex-start}.top-actions .btn:not(.primary){display:none}.brand p{display:none}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.side{grid-template-columns:1fr}.panel-head{padding:15px}.task{gap:9px}.task-right{display:none}.two{grid-template-columns:1fr}.panel-head h3{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">↻</div><div><h1>Ritmo</h1><p>Seu sistema de revisão inteligente</p></div></div>
+ <div class="top-actions">
+  <button class="btn ghost" id="exportBtn">↧ Backup</button>
+  <button class="btn ghost" id="importBtn">↥ Importar</button>
+  <button class="btn primary" id="addBtn">＋ Novo tópico</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+ </div>
+</header>
+<section class="welcome">
+ <div><div class="eyebrow">Seu foco de hoje</div><h2 id="greeting">Vamos manter o ritmo.</h2><p>Um pouco de consistência todos os dias faz diferença.</p></div>
+ <div class="date" id="todayDate"></div>
+</section>
+<section class="stats">
+ <div class="stat"><div class="label">Para revisar hoje</div><strong id="dueStat">0</strong><small>inclui os atrasados</small></div>
+ <div class="stat"><div class="label">Concluídas hoje</div><strong id="doneStat">0</strong><small>revisões registradas</small></div>
+ <div class="stat"><div class="label">Tópicos ativos</div><strong id="activeStat">0</strong><small>na sua biblioteca</small></div>
+ <div class="stat"><div class="label">Sequência atual</div><strong id="streakStat">0 dias</strong><small>dias estudando/revisando</small></div>
+</section>
+<div class="layout">
+ <main>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Revisar hoje</h3><p id="dueSubtitle">Seu próximo passo começa aqui.</p></div><div class="tabs"><button class="tab active" data-filter="pending">Pendentes</button><button class="tab" data-filter="done">Feitas</button></div></div>
+   <div class="task-list" id="tasks"></div>
+  </section>
+  <section class="panel section">
+   <div class="panel-head"><div><h3>Minha biblioteca</h3><p>Todos os tópicos que você cadastrou.</p></div><button class="btn small" id="addBtn2">＋ Adicionar</button></div>
+   <div class="filters"><input class="field" id="search" placeholder="Buscar tópico ou matéria..."><select class="field" id="subjectFilter"><option value="">Todas as matérias</option></select></div>
+   <div class="topic-list" id="topics"></div>
+  </section>
+ </main>
+ <aside class="side">
+  <section class="panel quick"><h3>Seu progresso</h3><p>Meta diária de revisões concluídas.</p><div style="display:flex;justify-content:space-between;align-items:baseline"><strong style="font-size:25px" id="progressNum">0/10</strong><span style="font-size:11px;color:var(--muted)">revisões</span></div><div class="progress"><span id="progressBar"></span></div><div class="progress-caption"><span id="progressText">Comece pela primeira revisão.</span><span>Meta: 10</span></div></section>
+  <section class="panel quick"><h3>Uma rotina que funciona</h3><p>Não precisa revisar tudo por horas. Faça o que venceu, tente lembrar antes de consultar o material e marque como concluído.</p><button class="btn" id="tipsBtn">Ver método de revisão</button></section>
+  <section class="panel quick"><h3>Configurações</h3><p>Personalize sua meta diária e mantenha seus dados seguros.</p><label style="display:block;color:var(--muted);font-size:12px;margin-bottom:7px">Meta diária</label><div style="display:flex;gap:8px"><input class="field" id="goalInput" type="number" min="1" max="100" value="10" style="width:90px"><button class="btn small" id="saveGoal">Salvar</button></div></section>
+ </aside>
+</div>
+<div class="footer">Ritmo · Seus dados ficam salvos neste navegador. Faça backups regularmente.</div>
+</div>
+
+<div class="modal-back" id="modal">
+ <div class="modal">
+  <div class="modal-head"><h3 id="modalTitle">Adicionar tópico</h3><button class="close" id="closeModal">×</button></div>
+  <form class="form" id="topicForm">
+   <label>Nome do tópico<input id="topicName" required maxlength="100" placeholder="Ex.: Propriedades e Estado da Matéria"></label>
+   <div class="two"><label>Matéria<select id="subject"><option value="Biologia">Biologia</option><option value="Física">Física</option><option value="Química">Química</option><option value="Matemática">Matemática</option><option value="Linguagens">Linguagens</option><option value="Humanas">Ciências Humanas</option><option value="Redação">Redação</option><option value="Outro">Outro</option></select></label><label>Data do estudo / última revisão<input id="lastDate" type="date" required></label></div>
+   <label>Intervalos de revisão (em dias)<input id="intervals" required placeholder="7, 12, 30, 90, 180"></label>
+   <div class="hint">Separe os dias por vírgula. Exemplos: 7, 12, 30, 90, 180 ou 10, 10, 10, 10. Depois do último intervalo, a sequência recomeça pelo último valor.</div>
+   <label>Observação (opcional)<textarea id="notes" placeholder="Página do material, dificuldade, pontos para lembrar..."></textarea></label>
+   <div class="form-actions"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Salvar tópico</button></div>
+  </form>
+ </div>
+</div>
+<div class="modal-back" id="tipsModal"><div class="modal"><div class="modal-head"><h3>Como fazer uma boa revisão</h3><button class="close" id="closeTips">×</button></div><div class="form" style="color:#c7d4e4;font-size:14px"><p><b>1. Tente lembrar antes de olhar.</b><br>Feche o material e explique o assunto com suas próprias palavras (recuperação ativa).</p><p><b>2. Resolva algumas questões.</b><br>Use questões para descobrir o que realmente esqueceu. Priorize questões do ENEM e vestibulares.</p><p><b>3. Corrija seus erros.</b><br>Anote apenas o que confundiu e por quê. Não transforme revisão em releitura passiva.</p><p><b>4. Marque como concluída.</b><br>O app agenda automaticamente o próximo intervalo da sequência. Se não conseguir revisar hoje, deixe pendente: ela continuará aparecendo como atrasada.</p><button class="btn primary" id="tipsOk">Entendi</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='ritmo-revisao-v1';
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const iso=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(date,n)=>{const d=parse(date);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>parse(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+let state=load(), editId=null, taskFilter='pending';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{topics:[],goal:10,history:[]}}catch{return {topics:[],goal:10,history:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function due(t){return t.nextDate<=iso(today())}
+function completedToday(){return state.history.filter(h=>h.date===iso(today())).length}
+function streak(){const days=[...new Set(state.history.map(h=>h.date))].sort().reverse();if(!days.length)return 0;let n=0,d=today();if(days[0]!==iso(d)){d.setDate(d.getDate()-1);if(days[0]!==iso(d))return 0}while(days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function render(){
+ const now=iso(today()), pending=state.topics.filter(due).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)), done=state.history.filter(h=>h.date===now);
+ $('todayDate').textContent=today().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const hr=new Date().getHours();$('greeting').textContent=hr<12?'Bom dia. Vamos avançar?':hr<18?'Boa tarde. Hora de manter o ritmo.':'Boa noite. Feche o dia com consistência.';
+ $('dueStat').textContent=pending.length;$('doneStat').textContent=done.length;$('activeStat').textContent=state.topics.length;$('streakStat').textContent=streak()+' dias';
+ $('dueSubtitle').textContent=pending.length?`${pending.length} tópico(s) esperando por você.`:'Tudo em dia. Você pode adiantar uma revisão ou descansar.';
+ $('progressNum').textContent=`${done.length}/${state.goal}`;$('progressBar').style.width=Math.min(100,done.length/state.goal*100)+'%';$('progressText').textContent=done.length>=state.goal?'Meta diária alcançada!':`${Math.max(0,state.goal-done.length)} para atingir sua meta`;
+ $('goalInput').value=state.goal;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===taskFilter));
+ const tasks=$('tasks');const list=taskFilter==='pending'?pending:done.map(h=>({...h,doneEntry:true})).reverse();
+ if(!list.length){tasks.innerHTML=`<div class="empty"><div class="emoji">${taskFilter==='pending'?'☀️':'🌱'}</div><strong>${taskFilter==='pending'?'Nenhuma revisão pendente!':'Ainda não há revisões concluídas hoje.'}</strong>${taskFilter==='pending'?'Aproveite para cadastrar um tópico ou adiantar algum estudo.':'Quando concluir uma revisão, ela aparecerá aqui.'}</div>`}
+ else tasks.innerHTML=list.map(t=>{
+  if(t.doneEntry)return `<div class="task"><div class="check" style="background:var(--accent);border-color:var(--accent)">✓</div><div class="task-main"><div class="task-title">${esc(t.topicName)}</div><div class="task-meta"><span class="tag">${esc(t.subject||'')}</span>Concluída hoje · próxima: ${fmt(t.nextDate)}</div></div></div>`;
+  const late=t.nextDate<now;
+  return `<div class="task"><button class="check" title="Marcar revisão como concluída" onclick="complete('${t.id}')"></button><div class="task-main"><div class="task-title">${esc(t.name)}</div><div class="task-meta"><span class="tag">${esc(t.subject)}</span><span class="tag ${late?'late':'today'}">${late?'Atrasada':'Para hoje'}</span>Etapa ${t.step+1} de ${t.intervals.length}</div></div><div class="task-right"><strong>${late?`há ${Math.ceil((today()-parse(t.nextDate))/86400000)} dia(s)`:'Hoje'}</strong><small>intervalo: ${t.intervals[Math.min(t.step,t.intervals.length-1)]}d</small></div></div>`
+ }).join('');
+ const q=$('search').value.toLowerCase(), subj=$('subjectFilter').value;
+ const topics=state.topics.filter(t=>(!q||(t.name+' '+t.subject).toLowerCase().includes(q))&&(!subj||t.subject===subj)).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+ $('topics').innerHTML=topics.length?topics.map(t=>`<div class="topic"><div style="min-width:0"><div class="topic-name">${esc(t.name)}</div><div class="topic-info">${esc(t.subject)} · próxima: ${fmt(t.nextDate)} · ${t.intervals.join(' / ')} dias</div></div><div class="topic-actions"><button class="btn small" onclick="editTopic('${t.id}')">Editar</button><button class="btn small danger" onclick="removeTopic('${t.id}')">×</button></div></div>`).join(''):`<div class="empty"><strong>${state.topics.length?'Nenhum tópico encontrado.':'Sua biblioteca começa aqui.'}</strong>${state.topics.length?'Tente outra busca ou matéria.':'Cadastre o primeiro assunto que você estudou.'}</div>`;
+ const subjects=[...new Set(state.topics.map(t=>t.subject))].sort();const sel=$('subjectFilter'),current=sel.value;sel.innerHTML='<option value="">Todas as matérias</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join('');sel.value=subjects.includes(current)?current:'';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(t=null){editId=t?.id||null;$('modalTitle').textContent=t?'Editar tópico':'Adicionar tópico';$('topicName').value=t?.name||'';$('subject').value=t?.subject||'Biologia';$('lastDate').value=t?.lastDate||iso(today());$('intervals').value=(t?.intervals||[7,12,30,90,180]).join(', ');$('notes').value=t?.notes||'';$('modal').classList.add('show');setTimeout(()=>$('topicName').focus(),80)}
+function closeModal(){$('modal').classList.remove('show')}
+function parseIntervals(v){const a=v.split(/[;,]/).map(x=>Number(x.trim()));if(!a.length||a.some(x=>!Number.isInteger(x)||x<1||x>3650))throw Error('Informe intervalos inteiros positivos, separados por vírgula.');return a}
+$('topicForm').addEventListener('submit',e=>{e.preventDefault();try{const intervals=parseIntervals($('intervals').value),name=$('topicName').value.trim(),lastDate=$('lastDate').value;if(!name||!lastDate)throw Error('Preencha o nome e a data.');if(editId){const t=state.topics.find(x=>x.id===editId);const changed=JSON.stringify(t.intervals)!==JSON.stringify(intervals),dateChanged=t.lastDate!==lastDate;Object.assign(t,{name,subject:$('subject').value,lastDate,intervals,notes:$('notes').value});if(changed)t.step=Math.min(t.step,intervals.length-1);if(changed||dateChanged)t.nextDate=addDays(lastDate,intervals[t.step])}else{state.topics.push({id:crypto.randomUUID(),name,subject:$('subject').value,lastDate,intervals,step:0,nextDate:addDays(lastDate,intervals[0]),notes:$('notes').value,createdAt:iso(today())})}save();closeModal();render();toast(editId?'Tópico atualizado.':'Tópico adicionado! Próxima revisão agendada.')}catch(err){toast(err.message)}});
+function complete(id){const t=state.topics.find(x=>x.id===id);if(!t)return;const interval=t.intervals[Math.min(t.step,t.intervals.length-1)];t.lastDate=iso(today());t.step=Math.min(t.step+1,t.intervals.length-1);t.nextDate=addDays(iso(today()),interval);state.history.push({id:crypto.randomUUID(),topicId:t.id,topicName:t.name,subject:t.subject,date:iso(today()),interval,nextDate:t.nextDate});save();render();toast(`Revisão concluída! Próxima em ${interval} dia(s).`)}
+function editTopic(id){openModal(state.topics.find(t=>t.id===id))}
+function removeTopic(id){const t=state.topics.find(t=>t.id===id);if(t&&confirm(`Excluir "${t.name}"? O histórico de revisões também será removido.`)){state.topics=state.topics.filter(x=>x.id!==id);state.history=state.history.filter(x=>x.topicId!==id);save();render();toast('Tópico removido.')}}
+$('addBtn').onclick=$('addBtn2').onclick=()=>openModal();$('closeModal').onclick=$('cancelModal').onclick=closeModal;
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{taskFilter=b.dataset.filter;render()});
+$('search').oninput=render;$('subjectFilter').onchange=render;
+$('saveGoal').onclick=()=>{const n=Number($('goalInput').value);if(!Number.isInteger(n)||n<1||n>100){toast('Escolha uma meta entre 1 e 100.');return}state.goal=n;save();render();toast('Meta diária atualizada.')};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`ritmo-backup-${iso(today())}.json`;a.click();URL.revokeObjectURL(a.href);toast('Backup exportado.')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.topics)||!Array.isArray(x.history))throw Error();if(confirm('Importar este backup substituirá os dados atuais. Continuar?')){state=x;save();render();toast('Backup restaurado.')}}catch{toast('Arquivo de backup inválido.')}e.target.value=''};
+$('tipsBtn').onclick=()=>$('tipsModal').classList.add('show');$('closeTips').onclick=$('tipsOk').onclick=()=>$('tipsModal').classList.remove('show');
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
